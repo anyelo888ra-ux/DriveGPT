@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { Camera, Eye, RotateCcw, Gauge, Keyboard } from "lucide-react";
+import { DriveGPTLearner } from "../engine/ai/DriveGPTCore";
 
 type CameraMode = "chase" | "front" | "top" | "left" | "cockpit";
 type DriveKeys = { forward: boolean; reverse: boolean; left: boolean; right: boolean; brake: boolean };
@@ -147,6 +148,9 @@ export default function VisionLab() {
   const [telemetry, setTelemetry] = useState<Telemetry>({ speed: 0, steering: 0, position: [0, 0, 1] });
   const [resetToken, setResetToken] = useState(0);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const learner = useRef(new DriveGPTLearner());
+  const [brain, setBrain] = useState(learner.current.snapshot());
+  const handleTelemetry = (data: Telemetry) => { setTelemetry(data); setBrain(learner.current.observe(data.speed, data.steering)); };
   const keys = useRef<DriveKeys>(emptyKeys());
 
   useEffect(() => {
@@ -175,7 +179,7 @@ export default function VisionLab() {
     </div>
     <div className="vision-stage">
       <Canvas shadows camera={{ position: [0, 5.2, 10], fov: 52 }} dpr={[1, 1.5]}>
-        <Scene mode={mode} keys={keys} onTelemetry={setTelemetry} resetToken={resetToken}/>
+        <Scene mode={mode} keys={keys} onTelemetry={handleTelemetry} resetToken={resetToken}/>
       </Canvas>
       <div className="vision-overlay vision-top-left"><span>CAM-01 / {mode.toUpperCase()}</span><b>RENDER LIVE</b></div>
       {showDetections && <div className="vision-overlay vision-detections">
@@ -183,7 +187,7 @@ export default function VisionLab() {
       </div>}
       <div className="vision-overlay vision-bottom-left">X: {telemetry.position[0]} · Y: 0.0 · Z: {telemetry.position[2]}<span>WORLD COORDINATES</span></div>
       <div className="vision-speed"><Gauge size={17}/><strong>{telemetry.speed}</strong><span>KM/H</span></div>
-      {cmdOpen && <div className="cmd-console"><div className="cmd-head"><b>DRIVEGPT SYSTEM CONSOLE</b><button onClick={() => setCmdOpen(false)}>CLOSE ×</button></div><pre>{`DRIVEGPT // SIMULATION DIAGNOSTICS\nSTATUS       : RUNNING (LOCAL)\nVEHICLE      : GPTCAR 1\nSPEED        : ${telemetry.speed} km/h\nSTEERING     : ${telemetry.steering}%\nWORLD X      : ${telemetry.position[0]}\nWORLD Y      : 0.0\nWORLD Z      : ${telemetry.position[2]}\nCAMERA       : ${mode.toUpperCase()}\nVISION FEED  : VIRTUAL SCENE\nAI BRAIN     : ADAPTIVE PROTOTYPE / NOT TRAINED\nSAFETY       : SIMULATION ONLY\nNETWORK      : NOT CONNECTED\nSTORAGE      : SESSION ONLY\n\n> Diagnostics are estimates from the local simulation.`}</pre></div>}
+      {cmdOpen && <div className="cmd-console"><div className="cmd-head"><b>DRIVEGPT SYSTEM CONSOLE</b><button onClick={() => setCmdOpen(false)}>CLOSE ×</button></div><pre>{`DRIVEGPT // SIMULATION DIAGNOSTICS\nSTATUS       : RUNNING (LOCAL)\nVEHICLE      : GPTCAR 1\nSPEED        : ${telemetry.speed} km/h\nSTEERING     : ${telemetry.steering}%\nWORLD X      : ${telemetry.position[0]}\nWORLD Y      : 0.0\nWORLD Z      : ${telemetry.position[2]}\nCAMERA       : ${mode.toUpperCase()}\nVISION FEED  : VIRTUAL SCENE\nAI BRAIN     : ADAPTIVE PROTOTYPE / NOT TRAINED\nSAFETY       : SIMULATION ONLY\nNETWORK      : NOT CONNECTED\nSTORAGE      : SESSION ONLY\n\n> Observer learns telemetry patterns only; it does not drive the car.`}</pre></div>}
     </div>
     <div className="drive-controls">
       <div className="drive-control-title"><Keyboard size={14}/> DRIVE CONTROLS <span>WASD / ARROWS · SPACE TO BRAKE</span></div>
