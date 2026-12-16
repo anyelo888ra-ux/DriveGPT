@@ -18,7 +18,11 @@ export default function DriveOSHub() {
   const [game,setGame] = useState<Game>("none");
   const [score,setScore] = useState(0);
   const [signIndex,setSignIndex] = useState(0);
-  const [parkStep,setParkStep] = useState(0);\n  const [generation,setGeneration] = useState(0);\n  const [robotaxiActive,setRobotaxiActive] = useState(false);\n  const [soundEnabled,setSoundEnabled] = useState(true);\n  const [trafficEnabled,setTrafficEnabled] = useState(true);
+  const [parkStep,setParkStep] = useState(0);
+  const [generation,setGeneration] = useState(0);
+  const [robotaxiActive,setRobotaxiActive] = useState(false);
+  const [soundEnabled,setSoundEnabled] = useState(true);
+  const [trafficEnabled,setTrafficEnabled] = useState(true);
 
   useEffect(() => {
     if (!training) return;
