@@ -9,6 +9,7 @@ import { DriveGPTLearner } from "../engine/ai/DriveGPTCore";
 type CameraMode = "chase" | "front" | "top" | "left" | "cockpit";
 type DriveKeys = { forward: boolean; reverse: boolean; left: boolean; right: boolean; brake: boolean };
 type Telemetry = { speed: number; steering: number; position: [number, number, number] };
+type AudioRig = { context: AudioContext; engine: OscillatorNode; engineGain: GainNode };
 
 function RoadMarkings() {
   return <group>
@@ -38,7 +39,7 @@ function Building({ position, size, tint }: { position: [number, number, number]
   </group>;
 }
 
-function Vehicle({ position, color, player = false, rotation = 0 }: { position: [number, number, number]; color: string; player?: boolean; rotation?: number }) {
+function Pedestrian({ position, shirt = "#d69b65" }: { position: [number, number, number]; shirt?: string }) {\n  return <group position={position}>\n    <mesh position={[0, 0.95, 0]}><capsuleGeometry args={[0.19, 0.55, 4, 8]} /><meshStandardMaterial color={shirt} /></mesh>\n    <mesh position={[0, 1.52, 0]}><sphereGeometry args={[0.17, 12, 10]} /><meshStandardMaterial color="#c99570" /></mesh>\n    <mesh position={[-0.1, 0.35, 0]}><boxGeometry args={[0.12, 0.55, 0.14]} /><meshStandardMaterial color="#26394b" /></mesh>\n    <mesh position={[0.1, 0.35, 0]}><boxGeometry args={[0.12, 0.55, 0.14]} /><meshStandardMaterial color="#26394b" /></mesh>\n  </group>;\n}\n\nfunction StreetLamp({ position }: { position: [number, number, number] }) { return <group position={position}> <mesh position={[0,2,0]}><cylinderGeometry args={[0.07,0.1,4,8]}/><meshStandardMaterial color="#53656a"/></mesh><mesh position={[0.35,4,0]}><boxGeometry args={[0.8,0.08,0.12]}/><meshStandardMaterial color="#6b8588"/></mesh><pointLight position={[0.6,3.9,0]} color="#b9e8d8" intensity={0.45} distance={9}/></group>; }\n\nfunction Vehicle({ position, color, player = false, rotation = 0 }: { position: [number, number, number]; color: string; player?: boolean; rotation?: number }) {
   return <group position={position} rotation={[0, rotation, 0]}>
     <mesh position={[0, 0.48, 0]} castShadow>
       <boxGeometry args={[player ? 1.8 : 1.55, 0.65, player ? 3.5 : 3]} />
@@ -50,7 +51,7 @@ function Vehicle({ position, color, player = false, rotation = 0 }: { position: 
     {[-0.48, 0.48].flatMap(x => [-1, 1].map(z => <mesh key={x + ":" + z} position={[x, 0.28, z * 1.05]} rotation={[0, 0, Math.PI / 2]}>
       <cylinderGeometry args={[0.27, 0.27, 0.16, 16]} /><meshStandardMaterial color="#080d11" />
     </mesh>))}
-    {player && <mesh position={[0, 1.55, 0]}><boxGeometry args={[0.09, 0.09, 0.09]} /><meshBasicMaterial color="#31e0c0" /></mesh>}
+    {[-0.58, 0.58].map(x => <mesh key={"lamp"+x} position={[x,0.56,-1.76]}><boxGeometry args={[0.28,0.13,0.05]}/><meshBasicMaterial color="#fff0b0"/></mesh>)}\n    {[-0.58, 0.58].map(x => <mesh key={"tail"+x} position={[x,0.56,1.76]}><boxGeometry args={[0.28,0.13,0.05]}/><meshBasicMaterial color="#f04e55"/></mesh>)}\n    {player && <mesh position={[0, 1.55, 0]}><boxGeometry args={[0.09, 0.09, 0.09]} /><meshBasicMaterial color="#31e0c0" /></mesh>}
   </group>;
 }
 
@@ -118,7 +119,16 @@ function Scene({ mode, keys, onTelemetry, resetToken }: { mode: CameraMode; keys
     <color attach="background" args={["#08131b"]} /><fog attach="fog" args={["#08131b", 45, 240]} />
     <ambientLight intensity={1.3} /><directionalLight position={[8, 15, 8]} intensity={2.1} castShadow />
     <RoadMarkings />
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, 0]} receiveShadow><planeGeometry args={[300, 300]} /><meshStandardMaterial color="#101d23" /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, 0]} receiveShadow><planeGeometry args={[500, 500]} /><meshStandardMaterial color="#101d23" /></mesh>
+    {/* Cross streets and intersections */}
+    {[-42,-92,-142].map(z => <group key={"cross"+z} position={[0,-0.055,z]}><mesh rotation={[-Math.PI/2,0,0]}><planeGeometry args={[150,14]}/><meshStandardMaterial color="#1c2c33"/></mesh>{Array.from({length:12},(_,i)=><mesh key={i} rotation={[-Math.PI/2,0,0]} position={[-52+i*9,0.012,0]}><planeGeometry args={[4,0.18]}/><meshBasicMaterial color="#d5dfd5"/></mesh>)}</group>)}
+    {Array.from({length:18},(_,i)=><StreetLamp key={"lampL"+i} position={[-7.4,0,-135+i*9]}/>)}
+    {Array.from({length:18},(_,i)=><StreetLamp key={"lampR"+i} position={[7.4,0,-135+i*9]}/>)}
+    {Array.from({length:9},(_,i)=><Pedestrian key={"pedL"+i} position={[-7.8,0,-12-i*14]} shirt={i%2?"#c58c57":"#658db8"}/>)}
+    {Array.from({length:8},(_,i)=><Pedestrian key={"pedR"+i} position={[7.8,0,-20-i*15]} shirt={i%2?"#9b78bb":"#d0a35c"}/>)}
+    {Array.from({length:7},(_,i)=><Vehicle key={"traffic"+i} position={[i%2?2.3:-2.3,0,-34-i*22]} color={["#e3a64b","#5a9fe8","#d96b72","#8aab75","#a58bd1","#e6e0d2","#3e9d9b"][i]}/>)}
+    <Building position={[-19,0,-48]} size={[13,12,13]} tint="#344b50"/><Building position={[19,0,-98]} size={[14,16,14]} tint="#3a414d"/>
+    <Building position={[-20,0,-145]} size={[15,8,15]} tint="#354d43"/><Building position={[20,0,-150]} size={[14,11,14]} tint="#494052"/>
     {Array.from({ length: 30 }, (_, i) => <Building key={"l" + i} position={[-10 - (i % 2) * 2, 0, -130 + i * 9]} size={[5, 5 + (i % 3) * 2, 6]} tint={i % 2 ? "#1b3039" : "#203b43"} />)}
     {Array.from({ length: 30 }, (_, i) => <Building key={"r" + i} position={[10 + (i % 2) * 2, 0, -130 + i * 9]} size={[5, 7 + (i % 3) * 2, 6]} tint={i % 2 ? "#1b3039" : "#203b43"} />)}
     <group ref={player}>
@@ -148,6 +158,9 @@ export default function VisionLab() {
   const [telemetry, setTelemetry] = useState<Telemetry>({ speed: 0, steering: 0, position: [0, 0, 1] });
   const [resetToken, setResetToken] = useState(0);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
+  const [soundReady, setSoundReady] = useState(false);
+  const audioRig = useRef<AudioRig | null>(null);
   const learner = useRef(new DriveGPTLearner());
   const [brain, setBrain] = useState(learner.current.snapshot());
   const handleTelemetry = (data: Telemetry) => { setTelemetry(data); setBrain(learner.current.observe(data.speed, data.steering)); };
@@ -169,6 +182,49 @@ export default function VisionLab() {
     window.addEventListener("blur", clear);
     return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", clear); };
   }, []);
+
+  const toggleSound = async () => {
+    if (!audioRig.current) {
+      const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioContextClass) return;
+      const context = new AudioContextClass();
+      const engine = context.createOscillator();
+      const engineGain = context.createGain();
+      engine.type = "sawtooth";
+      engine.frequency.value = 48;
+      engineGain.gain.value = 0;
+      engine.connect(engineGain);
+      engineGain.connect(context.destination);
+      engine.start();
+      audioRig.current = { context, engine, engineGain };
+      setSoundReady(true);
+    }
+    const rig = audioRig.current;
+    if (!rig) return;
+    await rig.context.resume();
+    const next = !soundOn;
+    rig.engineGain.gain.setTargetAtTime(next ? 0.025 : 0, rig.context.currentTime, 0.08);
+    setSoundOn(next);
+  };
+  const honk = async () => {
+    const rig = audioRig.current;
+    if (!rig || !soundOn) return;
+    const horn = rig.context.createOscillator();
+    const gain = rig.context.createGain();
+    horn.type = "square"; horn.frequency.value = 390;
+    gain.gain.setValueAtTime(0.0001, rig.context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.06, rig.context.currentTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, rig.context.currentTime + 0.42);
+    horn.connect(gain); gain.connect(rig.context.destination); horn.start(); horn.stop(rig.context.currentTime + 0.45);
+  };
+  useEffect(() => {
+    const rig = audioRig.current;
+    if (rig && soundOn) {
+      rig.engine.frequency.setTargetAtTime(45 + Math.min(telemetry.speed, 180) * 1.35, rig.context.currentTime, 0.12);
+      rig.engineGain.gain.setTargetAtTime(0.018 + Math.min(telemetry.speed, 160) / 7000, rig.context.currentTime, 0.12);
+    }
+  }, [telemetry.speed, soundOn]);
+  useEffect(() => () => { if (audioRig.current) { audioRig.current.engine.stop(); void audioRig.current.context.close(); } }, []);
 
   const reset = () => { keys.current = emptyKeys(); setResetToken(value => value + 1); setTelemetry({ speed: 0, steering: 0, position: [0, 0, 1] }); };
 
@@ -198,6 +254,7 @@ export default function VisionLab() {
       <button className="detection-toggle" onClick={() => setShowDetections(value => !value)}><Eye size={14}/>{showDetections ? "Hide overlay" : "Show overlay"}</button>
       <button className="reset-view" onClick={reset} aria-label="Reset vehicle and camera"><RotateCcw size={14}/></button>
     </div>
-    <p className="vision-note">PLAYABLE SIMULATION · Vehicle movement and telemetry are local approximations, not real vehicle physics. Vision labels are illustrative, not AI detections.</p>
+    <div className="brain-live-card"><div className="brain-live-graphic"><svg viewBox="0 0 120 76" role="img" aria-label="Adaptive observer neural network illustration"><g stroke="#31e0c0" strokeOpacity=".55" strokeWidth="1.5"><path d="M15 38 52 13 104 20M15 38 52 38 104 20M15 38 52 63 104 56M52 13 104 56M52 63 104 20"/></g><g fill="#31e0c0"><circle cx="15" cy="38" r="5"/><circle cx="52" cy="13" r="5"/><circle cx="52" cy="38" r="5"/><circle cx="52" cy="63" r="5"/><circle cx="104" cy="20" r="5"/><circle cx="104" cy="56" r="5"/></g></svg></div><div className="brain-live-copy"><b>DRIVEGPT ADAPTIVE OBSERVER</b><span><i/> ACTIVE · SESSION LEARNING</span><small>{brain.samples} samples · score {brain.score}/100 · smoothness {brain.smoothness}/100</small></div></div>
+    <p className="vision-note">SIMULATION AUDIO · Sound is generated locally by your browser. NPCs, traffic and perception markers are visual simulation elements, not live AI agents.</p>
   </section>;
 }
