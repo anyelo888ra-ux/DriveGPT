@@ -1,0 +1,1 @@
+export default function BrainApp() { return <section><h2>Brain</h2><p>Neural model monitoring will be implemented in a later phase.</p></section>; }
