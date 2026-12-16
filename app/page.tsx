@@ -26,6 +26,7 @@ export default function Home() {
         <a className="nav-item active" href="#overview"><Activity size={17}/> Overview</a>
         <a className="nav-item" href="#vehicle"><CarFront size={17}/> GPTCar 1</a>
         <a className="nav-item" href="#vision"><Eye size={17}/> 3D Vision</a>
+        <a className="nav-item" href="#world"><Map size={17}/> World Map</a>
         <a className="nav-item" href="#driveos"><Smartphone size={17}/> DriveOS</a>
         <div className="side-label">SYSTEM</div>
         <a className="nav-item" href="#brain"><BrainCircuit size={17}/> AI Brain</a>
@@ -49,6 +50,8 @@ export default function Home() {
           <div className="section-heading"><div><div className="eyebrow">PERCEPTION SYSTEM</div><h3>Live 3D vision</h3></div><span className="muted">VIRTUAL CAMERAS · GPTCAR 1</span></div>
           <VisionLab />
         </section>
+
+        <section className="world-section" id="world"><div className="section-heading"><div><div className="eyebrow">OPEN WORLD</div><h3>World navigation</h3></div><span className="muted">SIMULATED CITY · EXPANSION MAP</span></div><div className="world-map"><div className="map-road map-road-a"/><div className="map-road map-road-b"/><div className="map-road map-road-c"/><div className="map-block block-a">DOWNTOWN</div><div className="map-block block-b">RESIDENTIAL</div><div className="map-block block-c">INDUSTRIAL</div><div className="map-pin">GPTCAR 1 <i/></div></div><div className="world-shortcuts"><a href="#vision">Open driving view ↗</a><a href="#brain">AI Brain ↗</a><a href="#safety">Safety systems ↗</a></div></section>
 
         <div className="section-heading" id="driveos"><div><div className="eyebrow">VEHICLE INTERFACE</div><h3>DriveOS applications</h3></div><span className="muted">6 MODULES · INITIAL SETUP</span></div>
         <section className="module-grid">
