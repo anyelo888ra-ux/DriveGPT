@@ -36,7 +36,7 @@ function Building({ position, size, tint }: { position: [number, number, number]
         <planeGeometry args={[0.48, 0.62]} />
         <meshBasicMaterial color={row % 2 ? "#315c67" : "#4c8b8c"} />
       </mesh>
-    )}
+    ))}
   </group>;
 }
 
