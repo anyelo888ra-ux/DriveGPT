@@ -37,7 +37,7 @@ export default function Home() {
         <header className="topbar"><div><div className="eyebrow">AUTONOMOUS SYSTEMS / CONTROL CENTER</div><h1>Simulation overview</h1></div><div className="top-status"><span className="online-dot"/> SYSTEM STANDBY <span className="version">v0.2.0</span></div></header>
 
         <section className="welcome">
-          <div><div className="eyebrow cyan">PROJECT DRIVEGPT</div><h2>Teaching AI to <span className="accent">Drive.</span></h2><p>Explore the virtual city through GPTCar 1's 3D camera lab.</p><div className="welcome-tags"><span><CircleDot size={13}/> GPTCar 1</span><span><Map size={13}/> 3D city scene</span><span><ShieldCheck size={13}/> Safety-first</span></div></div>
+          <div><div className="eyebrow cyan">PROJECT DRIVEGPT</div><h2>Teaching AI to <span className="accent">Drive.</span></h2><p>Explore the virtual city through GPTCar 1&apos;s 3D camera lab.</p><div className="welcome-tags"><span><CircleDot size={13}/> GPTCar 1</span><span><Map size={13}/> 3D city scene</span><span><ShieldCheck size={13}/> Safety-first</span></div></div>
           <div className="welcome-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="car-graphic"><CarFront size={76} strokeWidth={1.1}/></div><div className="art-caption">GPTCAR 1 <span>· SIMULATION</span></div></div>
         </section>
 
