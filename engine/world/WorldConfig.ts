@@ -1,0 +1,2 @@
+export type WorldConfig = { seed: number; citySize: "small" | "medium" | "large"; trafficEnabled: boolean; pedestriansEnabled: boolean };
+export const DEFAULT_WORLD_CONFIG: WorldConfig = { seed: 1, citySize: "small", trafficEnabled: false, pedestriansEnabled: false };
