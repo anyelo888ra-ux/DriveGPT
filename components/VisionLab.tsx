@@ -39,7 +39,18 @@ function Building({ position, size, tint }: { position: [number, number, number]
   </group>;
 }
 
-function Pedestrian({ position, shirt = "#d69b65" }: { position: [number, number, number]; shirt?: string }) {\n  return <group position={position}>\n    <mesh position={[0, 0.95, 0]}><capsuleGeometry args={[0.19, 0.55, 4, 8]} /><meshStandardMaterial color={shirt} /></mesh>\n    <mesh position={[0, 1.52, 0]}><sphereGeometry args={[0.17, 12, 10]} /><meshStandardMaterial color="#c99570" /></mesh>\n    <mesh position={[-0.1, 0.35, 0]}><boxGeometry args={[0.12, 0.55, 0.14]} /><meshStandardMaterial color="#26394b" /></mesh>\n    <mesh position={[0.1, 0.35, 0]}><boxGeometry args={[0.12, 0.55, 0.14]} /><meshStandardMaterial color="#26394b" /></mesh>\n  </group>;\n}\n\nfunction StreetLamp({ position }: { position: [number, number, number] }) { return <group position={position}> <mesh position={[0,2,0]}><cylinderGeometry args={[0.07,0.1,4,8]}/><meshStandardMaterial color="#53656a"/></mesh><mesh position={[0.35,4,0]}><boxGeometry args={[0.8,0.08,0.12]}/><meshStandardMaterial color="#6b8588"/></mesh><pointLight position={[0.6,3.9,0]} color="#b9e8d8" intensity={0.45} distance={9}/></group>; }\n\nfunction Vehicle({ position, color, player = false, rotation = 0 }: { position: [number, number, number]; color: string; player?: boolean; rotation?: number }) {
+function Pedestrian({ position, shirt = "#d69b65" }: { position: [number, number, number]; shirt?: string }) {
+  return <group position={position}>
+    <mesh position={[0, 0.95, 0]}><capsuleGeometry args={[0.19, 0.55, 4, 8]} /><meshStandardMaterial color={shirt} /></mesh>
+    <mesh position={[0, 1.52, 0]}><sphereGeometry args={[0.17, 12, 10]} /><meshStandardMaterial color="#c99570" /></mesh>
+    <mesh position={[-0.1, 0.35, 0]}><boxGeometry args={[0.12, 0.55, 0.14]} /><meshStandardMaterial color="#26394b" /></mesh>
+    <mesh position={[0.1, 0.35, 0]}><boxGeometry args={[0.12, 0.55, 0.14]} /><meshStandardMaterial color="#26394b" /></mesh>
+  </group>;
+}
+
+function StreetLamp({ position }: { position: [number, number, number] }) { return <group position={position}> <mesh position={[0,2,0]}><cylinderGeometry args={[0.07,0.1,4,8]}/><meshStandardMaterial color="#53656a"/></mesh><mesh position={[0.35,4,0]}><boxGeometry args={[0.8,0.08,0.12]}/><meshStandardMaterial color="#6b8588"/></mesh><pointLight position={[0.6,3.9,0]} color="#b9e8d8" intensity={0.45} distance={9}/></group>; }
+
+function Vehicle({ position, color, player = false, rotation = 0 }: { position: [number, number, number]; color: string; player?: boolean; rotation?: number }) {
   return <group position={position} rotation={[0, rotation, 0]}>
     <mesh position={[0, 0.48, 0]} castShadow>
       <boxGeometry args={[player ? 1.8 : 1.55, 0.65, player ? 3.5 : 3]} />
