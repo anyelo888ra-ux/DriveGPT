@@ -1,0 +1,1 @@
+export const DRIVEOS_APPS = ["Brain", "Cameras", "Navigation", "Vehicle", "Robotaxi", "Settings"] as const;
