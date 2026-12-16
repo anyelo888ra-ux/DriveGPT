@@ -80,7 +80,6 @@ export default function DriveOSHub() {
           <><p className="quiz-symbol">🚗</p><p>{["Find the parking bay","Align the vehicle","Park complete!"][parkStep]}</p><button className="hub-primary" onClick={()=>{if(parkStep===2){setScore(s=>s+1);setGame("none")}else setParkStep(s=>s+1)}}>{parkStep===2?"FINISH":"NEXT STEP"}</button></>}
         </div>}
       </article>
-    </div>
     <article className="hub-card" id="brain-app">
       <div className="hub-card-title"><BrainCircuit/><div><b>Brain · Neural Core</b><small>Observer status & generations</small></div><span className="hub-status">OBSERVER</span></div>
       <div className="brain-app-visual"><svg viewBox="0 0 240 94" role="img" aria-label="SVG neural network"><g stroke="#31e0c0" strokeOpacity=".55" strokeWidth="1.5"><path d="M18 47 78 15 160 30 220 18M18 47 78 47 160 30 220 76M18 47 78 78 160 64 220 18M78 15 160 64M78 78 160 30"/></g><g fill="#31e0c0"><circle cx="18" cy="47" r="7"/><circle cx="78" cy="15" r="6"/><circle cx="78" cy="47" r="6"/><circle cx="78" cy="78" r="6"/><circle cx="160" cy="30" r="6"/><circle cx="160" cy="64" r="6"/><circle cx="220" cy="18" r="7"/><circle cx="220" cy="76" r="7"/></g></svg></div>
@@ -99,6 +98,7 @@ export default function DriveOSHub() {
       <div className="settings-options"><label>Simulation sound <input type="checkbox" checked={soundEnabled} onChange={e=>setSoundEnabled(e.target.checked)}/></label><label>Traffic visuals <input type="checkbox" checked={trafficEnabled} onChange={e=>setTrafficEnabled(e.target.checked)}/></label></div>
       <p className="hub-footnote">Preferencias visuales de la interfaz. Algunas opciones todavía no están conectadas al motor 3D.</p>
     </article>
+    </div>
     <div className="hub-disclaimer">DRIVEGPT APPS · Training, navigation and games are local demonstrations. No real-world driving or machine-learning model training is performed.</div>
   </section>;
 }
