@@ -45,3 +45,16 @@
 .drive-control-hint kbd{min-width:23px;padding:4px 6px;text-align:center;border:1px solid #38505a;border-bottom-width:2px;border-radius:4px;background:#14232c;color:#d6e8e9;font:9px 'DM Mono',monospace}
 .drive-control-hint kbd:last-of-type{margin-left:7px}
 @media(max-width:700px){.drive-control-title span{font-size:7px}.drive-control-hint{font-size:8px}.vision-speed{right:10px;bottom:10px}.vision-speed strong{font-size:18px}}
+
+/* World map and CMD diagnostics */
+.cmd-launch{margin-left:9px;border:1px solid #287d70;background:#123a35;color:var(--cyan);border-radius:5px;padding:5px 9px;font:9px 'DM Mono',monospace;cursor:pointer}
+.cmd-console{position:absolute;z-index:5;right:14px;top:55px;width:min(390px,calc(100% - 28px));background:#061017f2;border:1px solid #31bda6;border-radius:8px;box-shadow:0 12px 45px #0009;color:#c5e7e3}
+.cmd-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #24534d;font:9px 'DM Mono',monospace;color:var(--cyan)}
+.cmd-head button{background:transparent;border:0;color:#9db7b7;cursor:pointer;font:9px 'DM Mono',monospace}
+.cmd-console pre{white-space:pre-wrap;padding:12px;margin:0;font:10px/1.8 'DM Mono',monospace;color:#b8d1d4}
+.world-section{margin:24px 0 28px}.world-map{height:230px;position:relative;overflow:hidden;border:1px solid #25434a;border-radius:10px;background-color:#102129;background-image:linear-gradient(#28414a55 1px,transparent 1px),linear-gradient(90deg,#28414a55 1px,transparent 1px);background-size:32px 32px}
+.map-road{position:absolute;background:#293c43;border:1px solid #48616a;box-shadow:0 0 0 5px #152b32}
+.map-road-a{height:38px;width:120%;left:-10%;top:48%;transform:rotate(-12deg)}.map-road-b{width:34px;height:150%;left:34%;top:-25%;transform:rotate(18deg)}.map-road-c{width:28px;height:150%;left:75%;top:-25%;transform:rotate(18deg)}
+.map-block{position:absolute;padding:8px 11px;border:1px solid #28564e;background:#12332dcc;color:#83bcb0;border-radius:5px;font:8px 'DM Mono',monospace}.block-a{left:8%;top:17%}.block-b{right:8%;top:18%}.block-c{left:48%;bottom:12%}
+.map-pin{position:absolute;left:48%;top:43%;padding:6px 9px;border-radius:5px;background:#0b2828;border:1px solid var(--cyan);color:var(--cyan);font:9px 'DM Mono',monospace}.map-pin i{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.world-shortcuts{display:flex;gap:17px;padding:11px 2px}.world-shortcuts a{font:9px 'DM Mono',monospace;color:var(--cyan);text-decoration:none}
