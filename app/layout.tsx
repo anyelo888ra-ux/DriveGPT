@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://drive-gpt.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.drive.gpt-ai.duckdns.org";
 const description = "DriveGPT is an open-world 3D autonomous driving simulator featuring GPTCar 1, DriveOS, a hybrid AI brain, 3D virtual vision and robotaxi experiments.";
 
 export const metadata: Metadata = {
