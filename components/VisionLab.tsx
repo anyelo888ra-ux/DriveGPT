@@ -159,8 +159,7 @@ export default function VisionLab() {
   const [resetToken, setResetToken] = useState(0);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  const [soundReady, setSoundReady] = useState(false);
-  const audioRig = useRef<AudioRig | null>(null);
+    const audioRig = useRef<AudioRig | null>(null);
   const learner = useRef(new DriveGPTLearner());
   const [brain, setBrain] = useState(learner.current.snapshot());
   const handleTelemetry = (data: Telemetry) => { setTelemetry(data); setBrain(learner.current.observe(data.speed, data.steering)); };
@@ -197,7 +196,6 @@ export default function VisionLab() {
       engineGain.connect(context.destination);
       engine.start();
       audioRig.current = { context, engine, engineGain };
-      setSoundReady(true);
     }
     const rig = audioRig.current;
     if (!rig) return;
@@ -250,6 +248,8 @@ export default function VisionLab() {
       <div className="drive-control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>or arrow keys to drive</span><kbd>SPACE</kbd><span>brake</span></div>
     </div>
     <div className="vision-controls">
+      <button className={soundOn ? "sound-toggle active" : "sound-toggle"} onClick={toggleSound}>♫ {soundOn ? "SOUND ON" : "ENABLE SOUND"}</button>
+      <button className="sound-toggle" onClick={honk} disabled={!soundOn}>HORN</button>
       <div className="camera-modes">{modes.map(item => <button key={item.id} className={mode === item.id ? "selected" : ""} onClick={() => setMode(item.id)}><Camera size={13}/>{item.label}</button>)}</div>
       <button className="detection-toggle" onClick={() => setShowDetections(value => !value)}><Eye size={14}/>{showDetections ? "Hide overlay" : "Show overlay"}</button>
       <button className="reset-view" onClick={reset} aria-label="Reset vehicle and camera"><RotateCcw size={14}/></button>
