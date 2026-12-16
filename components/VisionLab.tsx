@@ -99,15 +99,18 @@ function Scene({ mode, keys, onTelemetry, resetToken }: { mode: CameraMode; keys
     }
 
     const destinations: Record<CameraMode, [number, number, number]> = {
-      chase: [0, 5.2, 10], front: [0, 2.8, -9], top: [0, 19, 3], left: [-11, 5.2, 1]
+      chase: [0, 5.2, 10], front: [0, 2.8, -9], top: [0, 19, 3], left: [-11, 5.2, 1], cockpit: [0, 1.35, -0.35]
     };
     const p = player.current?.position;
     const base = p ? new THREE.Vector3(p.x, p.y, p.z) : new THREE.Vector3(0, 0, 1);
     const offset = new THREE.Vector3(...destinations[mode]);
-    const next = base.clone().add(offset);
+    if (mode === "cockpit" && player.current) offset.applyQuaternion(player.current.quaternion);
+    const next = mode === "cockpit" ? base.clone().add(offset) : base.clone().add(offset);
     camera.position.lerp(next, 1 - Math.exp(-delta * 3));
     target.current.lerp(base.clone().add(new THREE.Vector3(0, 0.5, -5)), 1 - Math.exp(-delta * 4));
-    camera.lookAt(mode === "cockpit" ? base.clone().add(new THREE.Vector3(0, 1.25, -12)) : target.current);
+    const forward = new THREE.Vector3(0, 1.25, -12);
+    if (mode === "cockpit" && player.current) forward.applyQuaternion(player.current.quaternion);
+    camera.lookAt(mode === "cockpit" ? base.clone().add(forward) : target.current);
   });
 
   return <>
@@ -143,6 +146,7 @@ export default function VisionLab() {
   const [showDetections, setShowDetections] = useState(true);
   const [telemetry, setTelemetry] = useState<Telemetry>({ speed: 0, steering: 0, position: [0, 0, 1] });
   const [resetToken, setResetToken] = useState(0);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const keys = useRef<DriveKeys>(emptyKeys());
 
   useEffect(() => {
@@ -167,7 +171,7 @@ export default function VisionLab() {
   return <section className="vision-panel">
     <div className="vision-toolbar">
       <div className="vision-heading"><span className="vision-icon"><Eye size={18}/></span><div><strong>3D VISION LAB</strong><small>GPTCAR 1 · VIRTUAL SENSOR FEED</small></div></div>
-      <div className="vision-live"><i/> SIMULATION LIVE</div>
+      <div className="vision-live"><i/> SIMULATION LIVE <button className="cmd-launch" onClick={() => setCmdOpen(value => !value)}>⌘ CMD</button></div>
     </div>
     <div className="vision-stage">
       <Canvas shadows camera={{ position: [0, 5.2, 10], fov: 52 }} dpr={[1, 1.5]}>
@@ -179,6 +183,7 @@ export default function VisionLab() {
       </div>}
       <div className="vision-overlay vision-bottom-left">X: {telemetry.position[0]} · Y: 0.0 · Z: {telemetry.position[2]}<span>WORLD COORDINATES</span></div>
       <div className="vision-speed"><Gauge size={17}/><strong>{telemetry.speed}</strong><span>KM/H</span></div>
+      {cmdOpen && <div className="cmd-console"><div className="cmd-head"><b>DRIVEGPT SYSTEM CONSOLE</b><button onClick={() => setCmdOpen(false)}>CLOSE ×</button></div><pre>{`DRIVEGPT // SIMULATION DIAGNOSTICS\nSTATUS       : RUNNING (LOCAL)\nVEHICLE      : GPTCAR 1\nSPEED        : ${telemetry.speed} km/h\nSTEERING     : ${telemetry.steering}%\nWORLD X      : ${telemetry.position[0]}\nWORLD Y      : 0.0\nWORLD Z      : ${telemetry.position[2]}\nCAMERA       : ${mode.toUpperCase()}\nVISION FEED  : VIRTUAL SCENE\nAI BRAIN     : ADAPTIVE PROTOTYPE / NOT TRAINED\nSAFETY       : SIMULATION ONLY\nNETWORK      : NOT CONNECTED\nSTORAGE      : SESSION ONLY\n\n> Diagnostics are estimates from the local simulation.`}</pre></div>}
     </div>
     <div className="drive-controls">
       <div className="drive-control-title"><Keyboard size={14}/> DRIVE CONTROLS <span>WASD / ARROWS · SPACE TO BRAKE</span></div>
