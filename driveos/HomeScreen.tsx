@@ -1,0 +1,1 @@
+export default function HomeScreen() { return <main><h1>DriveOS</h1><p>GPTCar 1 virtual vehicle interface.</p></main>; }
