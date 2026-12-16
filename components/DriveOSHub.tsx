@@ -18,7 +18,7 @@ export default function DriveOSHub() {
   const [game,setGame] = useState<Game>("none");
   const [score,setScore] = useState(0);
   const [signIndex,setSignIndex] = useState(0);
-  const [parkStep,setParkStep] = useState(0);
+  const [parkStep,setParkStep] = useState(0);\n  const [generation,setGeneration] = useState(0);\n  const [robotaxiActive,setRobotaxiActive] = useState(false);\n  const [soundEnabled,setSoundEnabled] = useState(true);\n  const [trafficEnabled,setTrafficEnabled] = useState(true);
 
   useEffect(() => {
     if (!training) return;
@@ -77,6 +77,24 @@ export default function DriveOSHub() {
         </div>}
       </article>
     </div>
+    <article className="hub-card" id="brain-app">
+      <div className="hub-card-title"><BrainCircuit/><div><b>Brain · Neural Core</b><small>Observer status & generations</small></div><span className="hub-status">OBSERVER</span></div>
+      <div className="brain-app-visual"><svg viewBox="0 0 240 94" role="img" aria-label="SVG neural network"><g stroke="#31e0c0" strokeOpacity=".55" strokeWidth="1.5"><path d="M18 47 78 15 160 30 220 18M18 47 78 47 160 30 220 76M18 47 78 78 160 64 220 18M78 15 160 64M78 78 160 30"/></g><g fill="#31e0c0"><circle cx="18" cy="47" r="7"/><circle cx="78" cy="15" r="6"/><circle cx="78" cy="47" r="6"/><circle cx="78" cy="78" r="6"/><circle cx="160" cy="30" r="6"/><circle cx="160" cy="64" r="6"/><circle cx="220" cy="18" r="7"/><circle cx="220" cy="76" r="7"/></g></svg></div>
+      <div className="brain-app-stats"><span>GENERATIONS <b>{generation}</b></span><span>MODEL <b>RULE-BASED OBSERVER</b></span></div>
+      <button className="hub-primary full" onClick={()=>setGeneration(v=>v+1)}><Zap size={14}/> RUN DEMO GENERATION</button>
+      <p className="hub-footnote">Generaciones de demostración para probar la interfaz; no son entrenamiento neuronal ni pesos de un modelo real.</p>
+    </article>
+    <article className="hub-card" id="robotaxi-app">
+      <div className="hub-card-title"><Route/><div><b>Robotaxi</b><small>Passenger trip manager</small></div><span className="hub-status">{robotaxiActive?"ON TRIP":"IDLE"}</span></div>
+      <div className="robotaxi-trip"><div><small>PICKUP</small><b>Central Station</b></div><div className="trip-line"/><div><small>DESTINATION</small><b>{places[selected].name}</b></div></div>
+      <button className="hub-primary full" onClick={()=>setRobotaxiActive(v=>!v)}>{robotaxiActive?"END DEMO TRIP":"REQUEST ROBOTAXI"}</button>
+      <p className="hub-footnote">{robotaxiActive?"Viaje virtual en curso. No hay pasajeros ni vehículo real.":"Reserva de viaje de demostración dentro de DriveOS."}</p>
+    </article>
+    <article className="hub-card" id="settings-app">
+      <div className="hub-card-title"><Zap/><div><b>Settings</b><small>Simulator preferences</small></div><span className="hub-status">LOCAL</span></div>
+      <div className="settings-options"><label>Simulation sound <input type="checkbox" checked={soundEnabled} onChange={e=>setSoundEnabled(e.target.checked)}/></label><label>Traffic visuals <input type="checkbox" checked={trafficEnabled} onChange={e=>setTrafficEnabled(e.target.checked)}/></label></div>
+      <p className="hub-footnote">Preferencias visuales de la interfaz. Algunas opciones todavía no están conectadas al motor 3D.</p>
+    </article>
     <div className="hub-disclaimer">DRIVEGPT APPS · Training, navigation and games are local demonstrations. No real-world driving or machine-learning model training is performed.</div>
   </section>;
 }
