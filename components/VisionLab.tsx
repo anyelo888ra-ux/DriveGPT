@@ -93,7 +93,7 @@ function Scene({ mode, keys, onTelemetry, resetToken }: { mode: CameraMode; keys
     if (car) {
       const input = keys.current;
       const acceleration = input.autoDrive ? 0 : input.forward ? 19 : input.reverse ? -12 : 0;
-      if (input.brake) speed.current = THREE.MathUtils.damp(speed.current, 0, 8, delta);
+      if (input.autoDrive) speed.current = THREE.MathUtils.damp(speed.current, 27, 1.8, delta);\n      else if (input.brake) speed.current = THREE.MathUtils.damp(speed.current, 0, 8, delta);
       else if (acceleration !== 0) speed.current += acceleration * delta;
       else speed.current = THREE.MathUtils.damp(speed.current, 0, 1.15, delta);
       speed.current = THREE.MathUtils.clamp(speed.current, -12, 50);
