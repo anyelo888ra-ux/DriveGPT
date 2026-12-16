@@ -5,21 +5,21 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { Camera, Eye, RotateCcw, Gauge, Keyboard } from "lucide-react";
 
-type CameraMode = "chase" | "front" | "top" | "left";
+type CameraMode = "chase" | "front" | "top" | "left" | "cockpit";
 type DriveKeys = { forward: boolean; reverse: boolean; left: boolean; right: boolean; brake: boolean };
 type Telemetry = { speed: number; steering: number; position: [number, number, number] };
 
 function RoadMarkings() {
   return <group>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]} receiveShadow>
-      <planeGeometry args={[18, 90]} />
+      <planeGeometry args={[18, 280]} />
       <meshStandardMaterial color="#17252d" roughness={0.95} />
     </mesh>
-    {Array.from({ length: 18 }, (_, i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.045, -42 + i * 5]}>
+    {Array.from({ length: 56 }, (_, i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.045, -138 + i * 5]}>
       <planeGeometry args={[0.13, 2.2]} /><meshBasicMaterial color="#d2e5df" />
     </mesh>)}
     {[-5.3, 5.3].map(x => <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, -0.04, 0]}>
-      <planeGeometry args={[0.12, 90]} /><meshBasicMaterial color="#31d8bd" />
+      <planeGeometry args={[0.12, 280]} /><meshBasicMaterial color="#31d8bd" />
     </mesh>)}
   </group>;
 }
@@ -107,17 +107,22 @@ function Scene({ mode, keys, onTelemetry, resetToken }: { mode: CameraMode; keys
     const next = base.clone().add(offset);
     camera.position.lerp(next, 1 - Math.exp(-delta * 3));
     target.current.lerp(base.clone().add(new THREE.Vector3(0, 0.5, -5)), 1 - Math.exp(-delta * 4));
-    camera.lookAt(target.current);
+    camera.lookAt(mode === "cockpit" ? base.clone().add(new THREE.Vector3(0, 1.25, -12)) : target.current);
   });
 
   return <>
-    <color attach="background" args={["#08131b"]} /><fog attach="fog" args={["#08131b", 28, 82]} />
+    <color attach="background" args={["#08131b"]} /><fog attach="fog" args={["#08131b", 45, 240]} />
     <ambientLight intensity={1.3} /><directionalLight position={[8, 15, 8]} intensity={2.1} castShadow />
     <RoadMarkings />
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, 0]} receiveShadow><planeGeometry args={[100, 100]} /><meshStandardMaterial color="#101d23" /></mesh>
-    {Array.from({ length: 8 }, (_, i) => <Building key={"l" + i} position={[-10 - (i % 2) * 2, 0, -30 + i * 9]} size={[5, 5 + (i % 3) * 2, 6]} tint={i % 2 ? "#1b3039" : "#203b43"} />)}
-    {Array.from({ length: 8 }, (_, i) => <Building key={"r" + i} position={[10 + (i % 2) * 2, 0, -30 + i * 9]} size={[5, 7 + (i % 3) * 2, 6]} tint={i % 2 ? "#1b3039" : "#203b43"} />)}
-    <group ref={player}><Vehicle position={[0, 0, 0]} color="#21cdb4" player /></group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, 0]} receiveShadow><planeGeometry args={[300, 300]} /><meshStandardMaterial color="#101d23" /></mesh>
+    {Array.from({ length: 30 }, (_, i) => <Building key={"l" + i} position={[-10 - (i % 2) * 2, 0, -130 + i * 9]} size={[5, 5 + (i % 3) * 2, 6]} tint={i % 2 ? "#1b3039" : "#203b43"} />)}
+    {Array.from({ length: 30 }, (_, i) => <Building key={"r" + i} position={[10 + (i % 2) * 2, 0, -130 + i * 9]} size={[5, 7 + (i % 3) * 2, 6]} tint={i % 2 ? "#1b3039" : "#203b43"} />)}
+    <group ref={player}>
+      <Vehicle position={[0, 0, 0]} color="#21cdb4" player />
+      <mesh position={[0, 1.12, 0.35]}><boxGeometry args={[1.55, 0.12, 0.65]} /><meshStandardMaterial color="#101a20" /></mesh>
+      <mesh position={[0, 1.45, -0.25]}><boxGeometry args={[1.35, 0.55, 0.08]} /><meshStandardMaterial color="#193944" transparent opacity={0.45} /></mesh>
+      <mesh position={[0, 1.25, 0.02]}><boxGeometry args={[0.52, 0.035, 0.08]} /><meshStandardMaterial color="#31e0c0" emissive="#0a6657" /></mesh>
+    </group>
     <Vehicle position={[2.1, 0, -15]} color="#e3a64b" /><Vehicle position={[-2.2, 0, -27]} color="#5a9fe8" />
     <group position={[4.7, 0, -8]}>
       <mesh position={[0, 2.4, 0]}><boxGeometry args={[0.16, 4.8, 0.16]} /><meshStandardMaterial color="#647781" /></mesh>
@@ -128,7 +133,7 @@ function Scene({ mode, keys, onTelemetry, resetToken }: { mode: CameraMode; keys
 }
 
 const modes: { id: CameraMode; label: string }[] = [
-  { id: "chase", label: "CHASE" }, { id: "front", label: "FRONT" }, { id: "top", label: "TOP" }, { id: "left", label: "LEFT" }
+  { id: "chase", label: "CHASE" }, { id: "front", label: "FRONT" }, { id: "top", label: "TOP" }, { id: "left", label: "LEFT" }, { id: "cockpit", label: "INTERIOR" }
 ];
 
 const emptyKeys = (): DriveKeys => ({ forward: false, reverse: false, left: false, right: false, brake: false });
