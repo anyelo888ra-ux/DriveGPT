@@ -1,4 +1,4 @@
-import { Activity, BrainCircuit, Camera, CarFront, CircleDot, Compass, Gauge, Map, RadioTower, ShieldCheck, Smartphone, Sparkles, Waypoints, Eye } from "lucide-react";
+import { Activity, BrainCircuit, Camera, CarFront, CircleDot, Compass, Map, RadioTower, ShieldCheck, Smartphone, Sparkles, Waypoints, Eye } from "lucide-react";
 import VisionLab from "../components/VisionLab";
 
 const metrics = [
