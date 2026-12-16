@@ -62,7 +62,9 @@ function Vehicle({ position, color, player = false, rotation = 0 }: { position: 
     {[-0.48, 0.48].flatMap(x => [-1, 1].map(z => <mesh key={x + ":" + z} position={[x, 0.28, z * 1.05]} rotation={[0, 0, Math.PI / 2]}>
       <cylinderGeometry args={[0.27, 0.27, 0.16, 16]} /><meshStandardMaterial color="#080d11" />
     </mesh>))}
-    {[-0.58, 0.58].map(x => <mesh key={"lamp"+x} position={[x,0.56,-1.76]}><boxGeometry args={[0.28,0.13,0.05]}/><meshBasicMaterial color="#fff0b0"/></mesh>)}\n    {[-0.58, 0.58].map(x => <mesh key={"tail"+x} position={[x,0.56,1.76]}><boxGeometry args={[0.28,0.13,0.05]}/><meshBasicMaterial color="#f04e55"/></mesh>)}\n    {player && <mesh position={[0, 1.55, 0]}><boxGeometry args={[0.09, 0.09, 0.09]} /><meshBasicMaterial color="#31e0c0" /></mesh>}
+    {[-0.58, 0.58].map(x => <mesh key={"lamp"+x} position={[x,0.56,-1.76]}><boxGeometry args={[0.28,0.13,0.05]}/><meshBasicMaterial color="#fff0b0"/></mesh>)}
+    {[-0.58, 0.58].map(x => <mesh key={"tail"+x} position={[x,0.56,1.76]}><boxGeometry args={[0.28,0.13,0.05]}/><meshBasicMaterial color="#f04e55"/></mesh>)}
+    {player && <mesh position={[0, 1.55, 0]}><boxGeometry args={[0.09, 0.09, 0.09]} /><meshBasicMaterial color="#31e0c0" /></mesh>}
   </group>;
 }
 
@@ -252,7 +254,22 @@ export default function VisionLab() {
       </div>}
       <div className="vision-overlay vision-bottom-left">X: {telemetry.position[0]} · Y: 0.0 · Z: {telemetry.position[2]}<span>WORLD COORDINATES</span></div>
       <div className="vision-speed"><Gauge size={17}/><strong>{telemetry.speed}</strong><span>KM/H</span></div>
-      {cmdOpen && <div className="cmd-console"><div className="cmd-head"><b>DRIVEGPT SYSTEM CONSOLE</b><button onClick={() => setCmdOpen(false)}>CLOSE ×</button></div><pre>{`DRIVEGPT // SIMULATION DIAGNOSTICS\nSTATUS       : RUNNING (LOCAL)\nVEHICLE      : GPTCAR 1\nSPEED        : ${telemetry.speed} km/h\nSTEERING     : ${telemetry.steering}%\nWORLD X      : ${telemetry.position[0]}\nWORLD Y      : 0.0\nWORLD Z      : ${telemetry.position[2]}\nCAMERA       : ${mode.toUpperCase()}\nVISION FEED  : VIRTUAL SCENE\nAI BRAIN     : ADAPTIVE PROTOTYPE / NOT TRAINED\nSAFETY       : SIMULATION ONLY\nNETWORK      : NOT CONNECTED\nSTORAGE      : SESSION ONLY\n\n> Observer learns telemetry patterns only; it does not drive the car.`}</pre></div>}
+      {cmdOpen && <div className="cmd-console"><div className="cmd-head"><b>DRIVEGPT SYSTEM CONSOLE</b><button onClick={() => setCmdOpen(false)}>CLOSE ×</button></div><pre>{`DRIVEGPT // SIMULATION DIAGNOSTICS
+STATUS       : RUNNING (LOCAL)
+VEHICLE      : GPTCAR 1
+SPEED        : ${telemetry.speed} km/h
+STEERING     : ${telemetry.steering}%
+WORLD X      : ${telemetry.position[0]}
+WORLD Y      : 0.0
+WORLD Z      : ${telemetry.position[2]}
+CAMERA       : ${mode.toUpperCase()}
+VISION FEED  : VIRTUAL SCENE
+AI BRAIN     : ADAPTIVE PROTOTYPE / NOT TRAINED
+SAFETY       : SIMULATION ONLY
+NETWORK      : NOT CONNECTED
+STORAGE      : SESSION ONLY
+
+> Observer learns telemetry patterns only; it does not drive the car.`}</pre></div>}
     </div>
     <div className="drive-controls">
       <div className="drive-control-title"><Keyboard size={14}/> DRIVE CONTROLS <span>WASD / ARROWS · SPACE TO BRAKE</span></div>
