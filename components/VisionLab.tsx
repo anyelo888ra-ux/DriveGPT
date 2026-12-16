@@ -7,7 +7,7 @@ import { Camera, Eye, RotateCcw, Gauge, Keyboard } from "lucide-react";
 import { DriveGPTLearner } from "../engine/ai/DriveGPTCore";
 
 type CameraMode = "chase" | "front" | "top" | "left" | "cockpit";
-type DriveKeys = { forward: boolean; reverse: boolean; left: boolean; right: boolean; brake: boolean };
+type DriveKeys = { forward: boolean; reverse: boolean; left: boolean; right: boolean; brake: boolean; autoDrive: boolean };
 type Telemetry = { speed: number; steering: number; position: [number, number, number] };
 type AudioRig = { context: AudioContext; engine: OscillatorNode; engineGain: GainNode };
 
@@ -90,13 +90,13 @@ function Scene({ mode, keys, onTelemetry, resetToken }: { mode: CameraMode; keys
     const car = player.current;
     if (car) {
       const input = keys.current;
-      const acceleration = input.forward ? 19 : input.reverse ? -12 : 0;
+      const acceleration = input.autoDrive ? 0 : input.forward ? 19 : input.reverse ? -12 : 0;
       if (input.brake) speed.current = THREE.MathUtils.damp(speed.current, 0, 8, delta);
       else if (acceleration !== 0) speed.current += acceleration * delta;
       else speed.current = THREE.MathUtils.damp(speed.current, 0, 1.15, delta);
       speed.current = THREE.MathUtils.clamp(speed.current, -12, 50);
 
-      const steerInput = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+      const steerInput = input.autoDrive ? THREE.MathUtils.clamp(-car.position.x * 0.55, -0.7, 0.7) : (input.left ? 1 : 0) - (input.right ? 1 : 0);
       steering.current = THREE.MathUtils.damp(steering.current, steerInput, 7, delta);
       const direction = speed.current >= 0 ? 1 : -1;
       car.rotation.y = THREE.MathUtils.damp(car.rotation.y, steering.current * 0.34 * direction, 5, delta);
@@ -161,7 +161,7 @@ const modes: { id: CameraMode; label: string }[] = [
   { id: "chase", label: "CHASE" }, { id: "front", label: "FRONT" }, { id: "top", label: "TOP" }, { id: "left", label: "LEFT" }, { id: "cockpit", label: "INTERIOR" }
 ];
 
-const emptyKeys = (): DriveKeys => ({ forward: false, reverse: false, left: false, right: false, brake: false });
+const emptyKeys = (): DriveKeys => ({ forward: false, reverse: false, left: false, right: false, brake: false, autoDrive: false });
 
 export default function VisionLab() {
   const [mode, setMode] = useState<CameraMode>("chase");
@@ -259,7 +259,7 @@ export default function VisionLab() {
       <div className="drive-control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>or arrow keys to drive</span><kbd>SPACE</kbd><span>brake</span></div>
     </div>
     <div className="vision-controls">
-      <button className={soundOn ? "sound-toggle active" : "sound-toggle"} onClick={toggleSound}>♫ {soundOn ? "SOUND ON" : "ENABLE SOUND"}</button>
+      <button className={keys.current.autoDrive ? "sound-toggle active" : "sound-toggle"} onClick={() => { keys.current.autoDrive = !keys.current.autoDrive; setTelemetry(t => ({...t})); }}> {keys.current.autoDrive ? "AUTOPILOT ON" : "AUTOPILOT OFF"} </button><button className={soundOn ? "sound-toggle active" : "sound-toggle"} onClick={toggleSound}>♫ {soundOn ? "SOUND ON" : "ENABLE SOUND"}</button>
       <button className="sound-toggle" onClick={honk} disabled={!soundOn}>HORN</button>
       <div className="camera-modes">{modes.map(item => <button key={item.id} className={mode === item.id ? "selected" : ""} onClick={() => setMode(item.id)}><Camera size={13}/>{item.label}</button>)}</div>
       <button className="detection-toggle" onClick={() => setShowDetections(value => !value)}><Eye size={14}/>{showDetections ? "Hide overlay" : "Show overlay"}</button>
