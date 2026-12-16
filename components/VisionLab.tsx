@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
-import { Camera, CarFront, Eye, RotateCcw } from "lucide-react";
+import { Camera, Eye, RotateCcw } from "lucide-react";
 
 type CameraMode = "chase" | "front" | "top" | "left";
 
