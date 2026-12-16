@@ -1,0 +1,1 @@
+export type Detection = { id: string; label: "vehicle" | "pedestrian" | "traffic_light" | "obstacle"; confidence: number };
