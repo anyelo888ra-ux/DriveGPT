@@ -1,0 +1,1 @@
+export type RobotaxiTrip = { id: string; status: "queued" | "in_progress" | "completed" | "cancelled"; passengerCount: number };
