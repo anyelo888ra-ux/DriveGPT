@@ -1,0 +1,1 @@
+export default function NavigationApp() { return <section><h2>Navigation</h2><p>World map and route planning are planned.</p></section>; }
