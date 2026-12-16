@@ -53,9 +53,9 @@ function Vehicle({ position, color, player = false, rotation = 0 }: { position: 
   </group>;
 }
 
-function Scene({ mode, keys, onTelemetry, resetToken }: { mode: CameraMode; keys: React.MutableRefObject<DriveKeys>; onTelemetry: (data: Telemetry) => void; resetToken: number }) {
+function Scene({ mode, keys, onTelemetry, resetToken }: { mode: CameraMode; keys: { current: DriveKeys }; onTelemetry: (data: Telemetry) => void; resetToken: number }) {
   const { camera } = useThree();
-  const player = useRef<THREE.Group>(null);
+  const player = useRef<THREE.Group | null>(null);
   const speed = useRef(0);
   const steering = useRef(0);
   const telemetryClock = useRef(0);
