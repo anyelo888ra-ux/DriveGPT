@@ -1,0 +1,1 @@
+export default function SettingsApp() { return <section><h2>Settings</h2><p>Simulator settings will be available here.</p></section>; }
