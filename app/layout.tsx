@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://drivegpt.vercel.app";
-const description = "DriveGPT is an open-world 3D autonomous driving simulator featuring GPTCar 1, DriveOS, a hybrid AI brain, virtual cameras and robotaxi experiments.";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://drive-gpt.vercel.app";
+const description = "DriveGPT is an open-world 3D autonomous driving simulator featuring GPTCar 1, DriveOS, a hybrid AI brain, 3D virtual vision and robotaxi experiments.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -15,8 +15,7 @@ export const metadata: Metadata = {
   keywords: [
     "DriveGPT", "GPTCar 1", "autonomous driving simulator",
     "3D driving simulator", "AI driving", "DriveOS",
-    "neural network simulation", "robotaxi simulator",
-    "open world simulator", "virtual autonomous vehicle"
+    "3D virtual vision", "robotaxi simulator", "open world simulator"
   ],
   authors: [{ name: "DriveGPT Project" }],
   creator: "DriveGPT",
