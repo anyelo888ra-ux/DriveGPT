@@ -1,0 +1,1 @@
+export default function RobotaxiApp() { return <section><h2>Robotaxi</h2><p>Virtual passenger and trip management is planned.</p></section>; }
