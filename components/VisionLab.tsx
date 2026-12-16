@@ -33,7 +33,7 @@ function Building({ position, size, tint }: { position: [number, number, number]
       Array.from({ length: 2 }, (_, col) => <mesh key={row + "-" + col} position={[(col ? 1 : -1) * size[0] * 0.23, 0.7 + row * 1.35, size[2] / 2 + 0.012]}>
         <planeGeometry args={[0.48, 0.62]} /><meshBasicMaterial color={row % 2 ? "#315c67" : "#4c8b8c"} />
       </mesh>
-    )}
+      ))}
   </group>;
 }
 
