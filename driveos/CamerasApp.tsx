@@ -1,0 +1,1 @@
+export default function CamerasApp() { return <section><h2>Cameras</h2><p>Virtual camera feeds are not connected yet.</p></section>; }
