@@ -1,5 +1,6 @@
-import { Activity, BrainCircuit, Camera, CarFront, CircleDot, Compass, Map, RadioTower, ShieldCheck, Smartphone, Sparkles, Waypoints, Eye } from "lucide-react";
+import { Activity, BrainCircuit, Camera, CarFront, CircleDot, Compass, Map, RadioTower, ShieldCheck, Smartphone, Sparkles, Waypoints, Eye, Gamepad2 } from "lucide-react";
 import VisionLab from "../components/VisionLab";
+import DriveOSHub from "../components/DriveOSHub";
 
 const metrics = [
   { label: "3D VISION", value: "LIVE", unit: "virtual scene", icon: Eye },
@@ -11,9 +12,10 @@ const metrics = [
 const modules = [
   { name: "Brain", detail: "Neural model & generations", icon: BrainCircuit, state: "PLANNED" },
   { name: "Cameras", detail: "3D virtual sensor views", icon: Camera, state: "LIVE" },
-  { name: "Navigation", detail: "World map & routes", icon: Compass, state: "PLANNED" },
-  { name: "Vehicle", detail: "GPTCar 1 telemetry", icon: CarFront, state: "PLANNED" },
+  { name: "Navigation", detail: "World map & routes", icon: Compass, state: "LIVE" },
+  { name: "Vehicle", detail: "GPTCar 1 telemetry", icon: CarFront, state: "LIVE" },
   { name: "Robotaxi", detail: "Passenger trip manager", icon: Waypoints, state: "PLANNED" },
+  { name: "Games Store", detail: "Mini games for DriveOS", icon: Gamepad2, state: "LIVE" },
   { name: "Settings", detail: "Simulator preferences", icon: Smartphone, state: "PLANNED" }
 ];
 
@@ -57,6 +59,8 @@ export default function Home() {
         <section className="module-grid">
           {modules.map(({name,detail,icon:Icon,state}) => <article className="module-card" key={name}><div className="module-icon"><Icon size={20}/></div><div className="module-copy"><strong>{name}</strong><span>{detail}</span></div><span className={state === "LIVE" ? "module-state live" : "module-state"}>{state}</span></article>)}
         </section>
+
+        <DriveOSHub />
 
         <section className="bottom-grid">
           <article className="panel" id="brain"><div className="panel-title"><span><BrainCircuit size={17}/> AI BRAIN</span><span className="pill">NOT TRAINED</span></div><div className="brain-placeholder"><svg className="brain-static-svg" viewBox="0 0 180 86" role="img" aria-label="DriveGPT adaptive observer network"><g stroke="#31e0c0" strokeWidth="1.6" strokeOpacity=".6"><path d="M18 43 70 12 158 25M18 43 70 43 158 25M18 43 70 74 158 61M70 12 158 61M70 74 158 25"/></g><g fill="#31e0c0"><circle cx="18" cy="43" r="7"/><circle cx="70" cy="12" r="7"/><circle cx="70" cy="43" r="7"/><circle cx="70" cy="74" r="7"/><circle cx="158" cy="25" r="7"/><circle cx="158" cy="61" r="7"/></g></svg><strong>Adaptive observer initialized</strong><p>DriveGPT analiza telemetría y aprende patrones durante la sesión. No es todavía un modelo autónomo entrenado.</p></div></article>
