@@ -1,0 +1,1 @@
+export default function VehicleApp() { return <section><h2>Vehicle</h2><p>GPTCar 1 telemetry panel is planned.</p></section>; }
