@@ -32,3 +32,16 @@
 .vision-note{margin:0;padding:0 15px 12px;color:#6f8992;font:8px 'DM Mono',monospace;letter-spacing:.2px}
 .module-state.live{color:var(--cyan);border-color:#286b60;background:#12302d}
 @media(max-width:700px){.vision-stage{height:290px}.vision-controls{flex-wrap:wrap}.detection-toggle{margin-left:0}.vision-detections{font-size:8px;min-width:130px}.vision-top-left{font-size:8px}}
+
+/* Driveable GPTCar 1 HUD */
+.vision-speed{position:absolute;right:14px;bottom:14px;display:flex;align-items:baseline;gap:6px;padding:9px 12px;border:1px solid #315b60;border-radius:7px;background:#07141de8;color:var(--cyan);font-family:'DM Mono',monospace;pointer-events:none}
+.vision-speed svg{align-self:center}
+.vision-speed strong{font-size:22px;font-weight:500}
+.vision-speed span{font-size:9px;color:#9ab5bb}
+.drive-controls{padding:10px 15px;border-top:1px solid var(--line);background:#0b151d}
+.drive-control-title{display:flex;align-items:center;gap:7px;color:var(--cyan);font:9px 'DM Mono',monospace;letter-spacing:.7px}
+.drive-control-title span{margin-left:auto;color:var(--muted);font-size:8px}
+.drive-control-hint{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--muted);font:9px 'DM Mono',monospace;flex-wrap:wrap}
+.drive-control-hint kbd{min-width:23px;padding:4px 6px;text-align:center;border:1px solid #38505a;border-bottom-width:2px;border-radius:4px;background:#14232c;color:#d6e8e9;font:9px 'DM Mono',monospace}
+.drive-control-hint kbd:last-of-type{margin-left:7px}
+@media(max-width:700px){.drive-control-title span{font-size:7px}.drive-control-hint{font-size:8px}.vision-speed{right:10px;bottom:10px}.vision-speed strong{font-size:18px}}
